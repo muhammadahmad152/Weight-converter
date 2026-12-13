@@ -41,10 +41,14 @@ Kilograms = Pounds × 0.45359237
 
 ```text
 Weight-converter/
+│
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
+├── README.md
+│
+└── screenshots/
+    └── weight-converter.png
 ```
 
 ## 💻 Getting Started
@@ -64,6 +68,8 @@ cd Weight-converter
 ### 3. Run the Application
 
 Open `index.html` in your preferred web browser.
+
+No additional dependencies or installation steps are required.
 
 ## 📌 Project Information
 
