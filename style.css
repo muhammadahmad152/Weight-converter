@@ -1,0 +1,509 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #050505;
+    --panel: #0c0d0e;
+    --orange: #ff6a00;
+    --gold: #ffb347;
+    --white: #f5f5f5;
+    --muted: #777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    font-family: 'Rajdhani', sans-serif;
+
+    background-color: var(--bg);
+
+    background-image:
+        linear-gradient(rgba(255,106,0,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,106,0,.035) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, #251307 0%, #080808 48%, #000 100%);
+
+    background-size: 45px 45px, 45px 45px, 100% 100%;
+
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+/* Futuristic Main Panel */
+
+.container {
+    position: relative;
+
+    width: 410px;
+    padding: 42px 35px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(25, 23, 21, .97),
+        rgba(7, 7, 7, .98)
+    );
+
+    border: 1px solid rgba(255,106,0,.45);
+
+    clip-path: none;
+
+    box-shadow:
+        0 0 20px rgba(255,106,0,.12),
+        0 0 70px rgba(255,106,0,.06),
+        inset 0 0 35px rgba(255,106,0,.035);
+
+    overflow: hidden;
+
+    transition: .4s ease;
+}
+
+/* Animated Top Laser */
+
+.container::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: -100%;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--orange),
+        var(--gold),
+        transparent
+    );
+
+    animation: laser 4s linear infinite;
+}
+
+@keyframes laser {
+    to {
+        left: 100%;
+    }
+}
+
+/* Corner Decorations */
+
+.container::after {
+    content: "";
+
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    width: 35px;
+    height: 35px;
+
+    border-top: 2px solid var(--orange);
+    border-right: 2px solid var(--orange);
+
+    opacity: .8;
+}
+
+/* Panel Hover */
+
+.container:hover {
+    border-color: var(--orange);
+
+    box-shadow:
+        0 0 25px rgba(255,106,0,.2),
+        0 0 80px rgba(255,106,0,.1),
+        inset 0 0 40px rgba(255,106,0,.06);
+
+    transform: translateY(-5px);
+}
+
+/* Heading */
+
+.heading {
+    position: relative;
+
+    margin-bottom: 38px;
+
+    text-align: center;
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    color: var(--white);
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 8px rgba(255,106,0,.7),
+        0 0 25px rgba(255,106,0,.25);
+}
+
+/* Heading Underline */
+
+.heading::after {
+    content: "";
+
+    display: block;
+
+    width: 65px;
+    height: 3px;
+
+    margin: 14px auto 0;
+
+    background: var(--orange);
+
+    box-shadow: 0 0 12px var(--orange);
+}
+
+.icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 40px;
+    margin: 0 auto 20px;
+}
+
+/* Input Container */
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input-container label {
+    color: var(--gold);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Input Field */
+
+.input {
+    width: 100%;
+    padding: 17px 18px;
+
+    background: #090909;
+
+    border: 1px solid #49301f;
+    border-left: 3px solid var(--orange);
+
+    outline: none;
+
+    color: var(--gold);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    transition: .35s ease;
+}
+
+.input:focus {
+    border-color: var(--orange);
+
+    background: #130d08;
+
+    box-shadow:
+        0 0 0 3px rgba(255,106,0,.08),
+        0 0 20px rgba(255,106,0,.15);
+}
+
+.input::placeholder {
+    color: #66584c;
+    font-size: 13px;
+}
+
+/* Result Text */
+
+.container p {
+    margin-top: 30px;
+
+    text-align: center;
+
+    color: #aaa;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Conversion Result */
+
+#result {
+    display: inline-block;
+
+    margin-top: 8px;
+
+    color: var(--orange);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 32px;
+    font-weight: 800;
+
+    text-shadow:
+        0 0 8px rgba(255,106,0,.8),
+        0 0 25px rgba(255,106,0,.4),
+        0 0 45px rgba(255,106,0,.15);
+
+    transition: .3s ease;
+}
+
+/* Error Message */
+
+.error {
+    color: #ff3939 !important;
+
+    font-size: 14px !important;
+    font-weight: 700;
+
+    letter-spacing: .5px;
+
+    text-shadow: 0 0 12px rgba(255,0,0,.5);
+
+    display: none;
+}
+
+/* Clear Button */
+
+.clear-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+
+    background: transparent;
+
+    border: 1px solid var(--orange);
+
+    color: var(--orange);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+.clear-btn:hover {
+    background: var(--orange);
+
+    color: #080808;
+
+    box-shadow:
+        0 0 15px rgba(255,106,0,.5),
+        0 0 35px rgba(255,106,0,.2);
+
+    transform: scale(1.02);
+}
+
+/* Selection */
+
+::selection {
+    background: var(--orange);
+    color: #000;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 450px) {
+
+    .container {
+        width: 100%;
+        padding: 35px 22px;
+    }
+
+    .heading {
+        font-size: 22px;
+        letter-spacing: 1px;
+    }
+
+    .container p {
+        font-size: 15px;
+    }
+
+    #result {
+        font-size: 26px;
+    }
+
+    .input {
+        font-size: 16px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Application Header */
+
+.app-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffb347;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #ff6a00;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff6a00;
+}
+
+.subtitle {
+    color: #777 !important;
+    font-size: 11px !important;
+    letter-spacing: 2px;
+    margin-top: -25px !important;
+}
+
+/* Input Wrapper */
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper .input {
+    padding-right: 65px;
+}
+
+.unit {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ff6a00;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+/* Result Dashboard */
+
+.result-container {
+    margin-top: 30px;
+    padding: 22px 15px;
+    text-align: center;
+    background: rgba(255, 106, 0, 0.045);
+    border: 1px solid rgba(255, 106, 0, 0.25);
+}
+
+.result-container .result-label {
+    margin: 0 0 15px;
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.result-value {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.result-description {
+    margin: 12px 0 0 !important;
+    font-size: 10px !important;
+    letter-spacing: 2px;
+    color: #777 !important;
+}
+
+.result-unit {
+    color: #ffb347;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+}
+
+/* Formula */
+
+.formula-container {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.formula-title {
+    color: #888 !important;
+    font-size: 10px !important;
+    letter-spacing: 2px;
+}
+
+.formula {
+    color: #ffb347 !important;
+    font-size: 13px !important;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Button */
+
+.button-container {
+    margin-top: 25px;
+}
+
+.app-footer {
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 106, 0, 0.2);
+    text-align: center;
+}
+
+.app-footer p {
+    margin: 5px 0 !important;
+    color: #666 !important;
+    font-size: 9px !important;
+    letter-spacing: 1.5px;
+}

@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="A futuristic weight converter to instantly convert pounds into kilograms with precision.">
+
+    <meta name="theme-color" content="#050505">
+
+    <title>Weight Converter | Cyberpunk 2099</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Application Header -->
+
+        <header class="app-header">
+
+            <div class="icon" aria-hidden="true">⚖️</div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                SYSTEM READY
+            </div>
+
+            <h1 class="heading">
+                WEIGHT CONVERTER
+            </h1>
+
+            <p class="subtitle">
+                NEXT GENERATION CONVERSION SYSTEM
+            </p>
+
+        </header>
+
+
+        <!-- Weight Input Section -->
+
+        <section class="input-container">
+
+            <label for="input">
+                ENTER WEIGHT
+            </label>
+
+            <div class="input-wrapper">
+
+                <input
+                    type="number"
+                    id="input"
+                    class="input"
+                    placeholder="Enter your weight..."
+                    step="any"
+                    min="0"
+                    autocomplete="off"
+                    inputmode="decimal"
+                    aria-describedby="error"
+                >
+
+                <span class="unit">LBS</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Error Message -->
+
+        <p
+            class="error"
+            id="error"
+            role="alert"
+            aria-live="polite"
+        ></p>
+
+
+        <!-- Conversion Result -->
+
+        <section class="result-container" aria-live="polite">
+
+            <p class="result-label">
+                CONVERTED WEIGHT
+            </p>
+
+            <div class="result-value">
+
+                <span id="result">0.00</span>
+
+                <span class="result-unit">KG</span>
+
+            </div>
+
+            <p class="result-description">
+                KILOGRAM OUTPUT
+            </p>
+
+        </section>
+
+
+        <!-- Conversion Information -->
+
+        <section class="formula-container">
+
+            <p class="formula-title">
+                CONVERSION FORMULA
+            </p>
+
+            <p class="formula">
+                LBS × 0.45359237 = KG
+            </p>
+
+        </section>
+
+
+        <!-- Actions -->
+
+        <div class="button-container">
+
+            <button
+                type="button"
+                id="clearBtn"
+                class="clear-btn"
+            >
+                RESET SYSTEM
+            </button>
+
+        </div>
+
+
+        <!-- Footer -->
+
+        <footer class="app-footer">
+
+            <p>PRECISION ENGINE v2.0</p>
+
+            <p>POWERED BY ADVANCED CONVERSION</p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
